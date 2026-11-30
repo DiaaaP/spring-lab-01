@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.cache.annotation.*;
 
 @Service
 public class BookService {
@@ -24,15 +25,18 @@ public class BookService {
                 .toList();
     }
 
-    public Optional<Book> findById(long id) {
+    @Cacheable(cacheNames = "books", key = "#id", unless = "#result == null")
+    public Optional<Book> byId(long id) {
         return repository.findById(id);
     }
 
+    @CacheEvict(cacheNames = "books", key = "#result.id()")
     public Book create(Book book) {
         return repository.save(book);
     }
 
     @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN') or hasAuthority('SCOPE_books:write')")
+    @CacheEvict(cacheNames = "books", key = "#id")
     public boolean delete(long id) {
         return repository.deleteById(id);
     }

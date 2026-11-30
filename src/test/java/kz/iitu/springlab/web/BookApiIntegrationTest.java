@@ -10,7 +10,7 @@ import org.springframework.http.MediaType;
 import org.testcontainers.junit.jupiter.*;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import static org.assertj.core.api.Assertions.*;
-@SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(properties="spring.cache.type=simple", webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureRestTestClient
 @Testcontainers(disabledWithoutDocker=true)
 class BookApiIntegrationTest {
@@ -31,3 +31,4 @@ class BookApiIntegrationTest {
             .expectBody().jsonPath("$.title").isEqualTo("Dune");
     }
 }
+

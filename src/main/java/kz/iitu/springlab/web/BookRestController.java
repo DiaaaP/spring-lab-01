@@ -31,7 +31,7 @@ public class BookRestController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Book> find(@PathVariable long id) {
-        return service.findById(id)
+        return service.byId(id)
                 .map(ResponseEntity::ok)
                 .orElseThrow(() -> new MissingBook(id));
     }
@@ -50,7 +50,7 @@ public class BookRestController {
             @PathVariable long id,
             @RequestBody Book book) {
 
-        if (service.findById(id).isEmpty()) {
+        if (service.byId(id).isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 

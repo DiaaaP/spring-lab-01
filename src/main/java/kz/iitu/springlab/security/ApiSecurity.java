@@ -11,6 +11,11 @@ import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 public class ApiSecurity {
+    @Bean @Order(0) @Profile("perf")
+    SecurityFilterChain benchmark(HttpSecurity http) throws Exception {
+        return http.securityMatcher("/api/slow").authorizeHttpRequests(a -> a.anyRequest().permitAll()).build();
+    }
+
     @Bean SecretKey signingKey() throws Exception {
         var generator=KeyGenerator.getInstance("HmacSHA256");
         generator.init(256);

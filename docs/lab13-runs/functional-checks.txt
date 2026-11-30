@@ -1,0 +1,24 @@
+REDIS CACHE / HTTP AND HIBERNATE
+GET 1 (cold): HTTP 200 | catalogue SELECTs: 1 | title: Lab 13 cache check
+  Hibernate: select cb1_0.id,cb1_0.author,cb1_0.title,cb1_0.publication_year from catalogue_book cb1_0 where cb1_0.id=?
+GET 2 (warm): HTTP 200 | catalogue SELECTs: 0 | title: Lab 13 cache check
+KEYS books* => ['books::4']
+TTL books::4 => 600 seconds
+PUT: HTTP 200 | catalogue SELECTs: 1 | title: Updated cache check
+  Hibernate: select cb1_0.id,cb1_0.author,cb1_0.title,cb1_0.publication_year from catalogue_book cb1_0 where cb1_0.id=?
+EXISTS after PUT => 0
+GET 3 (after update): HTTP 200 | catalogue SELECTs: 1 | title: Updated cache check
+  Hibernate: select cb1_0.id,cb1_0.author,cb1_0.title,cb1_0.publication_year from catalogue_book cb1_0 where cb1_0.id=?
+
+RECOMMENDATION REFRESH / CURL
+sync   HTTP 202 | 2.035680 s
+async  HTTP 202 | 0.005834 s
+self   HTTP 202 | 2.030033 s
+Recommendation IDs in Redis: 1
+Refresh request mode=sync thread=http-nio-127.0.0.1-8080-exec-7
+Recommendation refresh book=4 thread=http-nio-127.0.0.1-8080-exec-7
+Refresh request mode=async thread=http-nio-127.0.0.1-8080-exec-9
+Recommendation refresh book=4 thread=async-1
+Refresh request mode=self thread=http-nio-127.0.0.1-8080-exec-1
+Recommendation refresh book=4 thread=http-nio-127.0.0.1-8080-exec-1
+EXISTS after DELETE => 0

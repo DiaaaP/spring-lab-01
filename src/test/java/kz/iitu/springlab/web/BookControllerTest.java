@@ -19,12 +19,12 @@ class BookControllerTest {
     @Autowired MockMvc mvc;
     @MockitoBean BookService service;
     @Test void existingBookExposesTitle() throws Exception {
-        when(service.findById(7)).thenReturn(Optional.of(new Book(7L,"Dune","Herbert",1965)));
+        when(service.byId(7)).thenReturn(Optional.of(new Book(7L,"Dune","Herbert",1965)));
         mvc.perform(get("/api/books/7").with(jwt().authorities(new SimpleGrantedAuthority("SCOPE_books:read"))))
             .andExpect(status().isOk()).andExpect(jsonPath("$.title").value("Dune"));
     }
     @Test void missingBookHasProblemDetail() throws Exception {
-        when(service.findById(7)).thenReturn(Optional.empty());
+        when(service.byId(7)).thenReturn(Optional.empty());
         mvc.perform(get("/api/books/7").with(jwt().authorities(new SimpleGrantedAuthority("SCOPE_books:read"))))
             .andExpect(status().isNotFound()).andExpect(jsonPath("$.detail").value("Book 7 was not found"));
     }

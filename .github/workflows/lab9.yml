@@ -1,7 +1,7 @@
 name: Lab 9 PostgreSQL verification
 on:
   push:
-    branches: [codex/lab9]
+    branches: [codex/lab9, lab13]
     paths: ['src/**', 'pom.xml', '.github/workflows/lab9.yml']
   workflow_dispatch:
 permissions:
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '25'
+          java-version: '21'
           cache: maven
       - run: docker info
       - run: bash mvnw -B clean verify
@@ -27,3 +27,4 @@ jobs:
           assert int(suite.attrib['tests']) == 1
           assert all(int(suite.attrib[k]) == 0 for k in ('skipped','failures','errors'))
           PY
+
